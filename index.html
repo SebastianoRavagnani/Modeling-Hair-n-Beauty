@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Modeling Hair 'n Beauty</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Montserrat',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#fff;
+  color:#111;
+  line-height:1.6;
+}
+
+/* TOPBAR */
+
+.topbar{
+  background:#111;
+  color:#fff;
+  text-align:center;
+  padding:10px;
+  font-size:13px;
+  letter-spacing:0.5px;
+}
+
+/* HEADER */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:18px 25px;
+
+  background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.logo{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+nav a{
+  text-decoration:none;
+  color:#111;
+  margin:0 12px;
+  font-weight:500;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#777;
+}
+
+.menu{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+  height:90vh;
+
+  background:
+  linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+
+  /* =========================================
+     INSERISCI QUI LA TUA FOTO DI SFONDO
+     ========================================= */
+  url(img/back.webp);
+
+  background-size:cover;
+  background-position:center;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+  color:#fff;
+
+  padding:20px;
+}
+
+.hero-content{
+  max-width:800px;
+}
+
+.hero h1{
+  font-size:58px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.hero p{
+  font-size:20px;
+  opacity:0.95;
+}
+
+/* BOTTONE CHIAMATA */
+
+.call-btn{
+  margin-top:30px;
+
+  display:inline-block;
+
+  background:#fff;
+  color:#111;
+
+  text-decoration:none;
+
+  padding:15px 28px;
+
+  border-radius:50px;
+
+  font-weight:700;
+  font-size:16px;
+
+  transition:0.3s;
+}
+
+.call-btn:hover{
+  transform:translateY(-3px);
+  background:#f2f2f2;
+}
+
+/* SECTIONS */
+
+.section{
+  padding:90px 20px;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.section-title h2{
+  font-size:38px;
+  margin-bottom:10px;
+}
+
+.section-title p{
+  color:#666;
+}
+
+/* ABOUT */
+
+.about-text{
+  max-width:900px;
+  margin:40px auto 0;
+
+  text-align:center;
+
+  color:#444;
+  font-size:17px;
+  line-height:2;
+}
+
+/* SERVIZI */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:25px;
+
+  margin-top:50px;
+}
+
+.card{
+  background:#fff;
+
+  padding:35px;
+
+  border-radius:12px;
+
+  border:1px solid #eee;
+
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card h3{
+  margin-bottom:12px;
+  font-size:24px;
+}
+
+.card p{
+  color:#666;
+}
+
+/* GALLERY */
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+
+  margin-top:50px;
+}
+
+.gallery-item{
+  height:280px;
+
+  border-radius:10px;
+
+  background-size:cover;
+  background-position:center;
+
+  transition:0.3s;
+}
+
+.gallery-item:hover{
+  transform:scale(1.02);
+}
+
+/* CONTACT */
+
+.contact{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+
+  margin-top:50px;
+}
+
+.contact-box{
+  background:#f8f8f8;
+
+  padding:30px;
+
+  border-radius:12px;
+
+  text-align:center;
+}
+
+.contact-box h3{
+  margin-bottom:10px;
+  font-size:22px;
+}
+
+/* ORARI */
+
+.hours{
+  max-width:700px;
+  margin:50px auto 0;
+
+  background:#f8f8f8;
+
+  padding:35px;
+
+  border-radius:12px;
+}
+
+.hours div{
+  display:flex;
+  justify-content:space-between;
+
+  padding:12px 0;
+
+  border-bottom:1px solid #ddd;
+}
+
+.hours div:last-child{
+  border-bottom:none;
+}
+
+/* FOOTER */
+
+footer{
+  background:#111;
+  color:#fff;
+  margin-top:60px;
+}
+
+.footer-container{
+  max-width:1200px;
+  margin:auto;
+
+  padding:60px 20px 30px;
+
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:40px;
+}
+
+.footer-logo{
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.footer-text{
+  color:#ccc;
+  max-width:420px;
+}
+
+.footer-links h3{
+  margin-bottom:20px;
+}
+
+.footer-links a{
+  display:block;
+
+  color:#ccc;
+
+  text-decoration:none;
+
+  margin-bottom:12px;
+
+  transition:0.3s;
+}
+
+.footer-links a:hover{
+  color:#fff;
+}
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.1);
+
+  text-align:center;
+
+  padding:20px;
+
+  color:#aaa;
+  font-size:14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+  .grid,
+  .gallery,
+  .contact,
+  .footer-container{
+    grid-template-columns:1fr;
+  }
+
+  .hero h1{
+    font-size:42px;
+  }
+
+  nav{
+    display:none;
+
+    position:absolute;
+
+    top:75px;
+    left:0;
+    right:0;
+
+    background:#fff;
+
+    padding:20px;
+
+    box-shadow:0 5px 10px rgba(0,0,0,0.05);
+  }
+
+  nav a{
+    display:block;
+    margin:15px 0;
+  }
+
+  nav.active{
+    display:block;
+  }
+
+  .menu{
+    display:block;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+📍 Str. Farnesiana, 100, 29122 Piacenza PC | 📞 0523 614869
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+  <div class="logo">
+    MODELING HAIR 'N BEAUTY
+  </div>
+
+  <nav id="nav">
+
+    <a href="#home">Home</a>
+    <a href="#chi">Chi Siamo</a>
+    <a href="#servizi">Servizi</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contatti">Contatti</a>
+
+  </nav>
+
+  <div class="menu" id="menu">
+    ☰
+  </div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <h1>
+      Eleganza, stile e bellezza
+    </h1>
+
+    <p>
+      Un salone moderno dedicato alla cura dei capelli e alla valorizzazione del tuo look
+    </p>
+
+    <!-- BOTTONE CHIAMATA -->
+
+    <a href="tel:0523614869" class="call-btn">
+      📞 Chiama Ora
+    </a>
+
+  </div>
+
+</section>
+
+<!-- CHI SIAMO -->
+
+<section class="section" id="chi">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>Chi Siamo</h2>
+
+      <p>
+        Professionalità, passione e attenzione ai dettagli
+      </p>
+
+    </div>
+
+    <div class="about-text">
+
+      Modeling Hair 'n Beauty è un salone specializzato nella cura e nella bellezza dei capelli,
+      pensato per offrire ad ogni cliente un’esperienza rilassante e personalizzata.
+      Grazie all’utilizzo di tecniche moderne e prodotti professionali, il nostro team realizza
+      look eleganti, naturali e sempre in linea con le ultime tendenze.
+      L’attenzione ai dettagli, la qualità del servizio e la passione per il mondo beauty
+      rendono il nostro salone un punto di riferimento a Piacenza per chi desidera valorizzare il proprio stile.
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SERVIZI -->
+
+<section class="section" id="servizi">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>Servizi</h2>
+
+      <p>
+        Servizi professionali per valorizzare il tuo stile
+      </p>
+
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h3>Taglio Donna</h3>
+
+        <p>
+          Tagli moderni e personalizzati per valorizzare ogni look.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Colorazione</h3>
+
+        <p>
+          Tecniche professionali e colori luminosi per risultati naturali.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Piega</h3>
+
+        <p>
+          Piega liscia, mossa o volume per ogni occasione speciale.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Trattamenti</h3>
+
+        <p>
+          Trattamenti rigeneranti per capelli sani, forti e luminosi.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="section" id="gallery">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>Gallery</h2>
+
+      <p>
+        Inserisci qui le tue migliori foto del salone
+      </p>
+
+    </div>
+
+    <div class="gallery">
+
+      <!-- =========================================
+           FOTO 1
+           CAMBIA "foto1.jpg"
+           ========================================= -->
+
+      <div class="gallery-item"
+      style="background-image:url(img/taglio1.webp);">
+      </div>
+
+      <!-- =========================================
+           FOTO 2
+           ========================================= -->
+
+      <div class="gallery-item"
+      style="background-image:url(img/taglio2.webp);">
+      </div>
+
+      <!-- =========================================
+           FOTO 3
+           ========================================= -->
+
+      <div class="gallery-item"
+      style="background-image:url(img/taglio3.webp);">
+      </div>
+
+      <!-- =========================================
+           FOTO 4
+           ========================================= -->
+
+      <div class="gallery-item"
+      style="background-image:url(img/taglio4.webp);">
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTATTI -->
+
+<section class="section" id="contatti">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>Contatti</h2>
+
+      <p>
+        Vieni a trovarci oppure contattaci telefonicamente
+      </p>
+
+    </div>
+
+    <div class="contact">
+
+      <div class="contact-box">
+
+        <h3>Telefono</h3>
+
+        <p>0523 614869</p>
+
+      </div>
+
+      <div class="contact-box">
+
+        <h3>Indirizzo</h3>
+
+        <p>
+          Str. Farnesiana, 100<br>
+          29122 Piacenza PC
+        </p>
+
+      </div>
+
+      <div class="contact-box">
+
+        <h3>Orari</h3>
+
+        <p>
+          Martedì - Sabato<br>
+          09:00 - 18:00
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- ORARI -->
+
+    <div class="hours">
+
+      <div>
+        <span>Lunedì</span>
+        <span>Chiuso</span>
+      </div>
+
+      <div>
+        <span>Martedì</span>
+        <span>09:00 - 18:00</span>
+      </div>
+
+      <div>
+        <span>Mercoledì</span>
+        <span>09:00 - 18:00</span>
+      </div>
+
+      <div>
+        <span>Giovedì</span>
+        <span>09:00 - 18:00</span>
+      </div>
+
+      <div>
+        <span>Venerdì</span>
+        <span>09:00 - 18:00</span>
+      </div>
+
+      <div>
+        <span>Sabato</span>
+        <span>09:00 - 18:00</span>
+      </div>
+
+      <div>
+        <span>Domenica</span>
+        <span>Chiuso</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="footer-container">
+
+    <div>
+
+      <div class="footer-logo">
+        MODELING HAIR 'N BEAUTY
+      </div>
+
+      <p class="footer-text">
+
+        Salone professionale dedicato alla cura dei capelli e alla valorizzazione della bellezza.
+        Esperienza, qualità e stile in un ambiente moderno ed elegante.
+
+      </p>
+
+    </div>
+
+    <div class="footer-links">
+
+      <h3>Menu</h3>
+
+      <a href="#home">Home</a>
+      <a href="#chi">Chi Siamo</a>
+      <a href="#servizi">Servizi</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contatti">Contatti</a>
+
+    </div>
+
+    <div class="footer-links">
+
+      <h3>Informazioni</h3>
+
+      <a href="tel:0523614869">
+        📞 0523 614869
+      </a>
+
+      <a href="#">
+        📍 Str. Farnesiana, 100
+      </a>
+
+      <a href="#">
+        29122 Piacenza PC
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+    © 2026 Modeling Hair 'n Beauty — Tutti i diritti riservati
+
+  </div>
+
+</footer>
+
+<script>
+
+const menu = document.getElementById("menu");
+const nav = document.getElementById("nav");
+
+menu.addEventListener("click", () => {
+  nav.classList.toggle("active");
+});
+
+</script>
+
+</body>
+</html>
